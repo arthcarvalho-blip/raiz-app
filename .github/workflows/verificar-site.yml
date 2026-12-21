@@ -1,0 +1,22 @@
+name: verificar-site
+
+# Robô sem IA: a cada push e PR, confere o site antes de ele ir ao ar.
+# Acusa arquivo citado no HTML que não existe (imagem, ícone, script, manifest),
+# manifest inválido e JavaScript com erro de sintaxe (tela branca no celular).
+# Leva segundos e substitui a conferência manual depois de cada edição.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir páginas, arquivos e JavaScript
+        run: python3 .github/scripts/verificar_site.py .
